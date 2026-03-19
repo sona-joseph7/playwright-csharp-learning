@@ -5,21 +5,24 @@ using PlaywrightTests.Pages;
 namespace PlaywrightTests.Tests
 {
     [TestClass]
-public class TextBoxTests : PageTest
-{
-    [TestMethod]
-    public async Task FillTextBoxAndValidate()
+    public class TextBoxTests : PageTest
     {
-        var textBoxPage = new TextBoxPage(Page);
+        [TestMethod]
+        public async Task FillTextBoxAndValidate()
+        {
+            var textBoxPage = new TextBoxPage(Page);
 
-        await Page.GotoAsync("https://demoqa.com/text-box");
-        await textBoxPage.FillForm("Sona", "sona@test.com", "Kerala", "Kerala");
-        await textBoxPage.Submit();
+            await Page.GotoAsync("https://demoqa.com/text-box");
+            await textBoxPage.FillForm("Sona", "sona@test.com", "Kerala", "Kerala");
+            await textBoxPage.Submit();
 
-        var output = await Page.InnerTextAsync("#output");
-        Assert.IsTrue(output.Contains("Sona"));
-        Assert.IsTrue(output.Contains("sona@test.com"));
+            var output = await Page.InnerTextAsync("#output");
+            Assert.IsTrue(output.Contains("Sona"));
+            Assert.IsTrue(output.Contains("sona@test.com"));
+            //OUTPUT VALIDATION
+            var outputName = await textBoxPage.GetNameOutput();
+            Assert.IsTrue(outputName.Contains("Sona"));
+        }
     }
-}
 
 }

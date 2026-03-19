@@ -26,5 +26,10 @@ namespace PlaywrightTests.Pages
         public async Task Submit(){
             await _page.ClickAsync("#submit");
         }
+        //Action - Output Validation - TEST TO VALIDATE
+        public async Task<string> GetNameOutput()
+        {
+            return await _page.Locator("#name").InnerTextAsync();
+        }
     }
 }
