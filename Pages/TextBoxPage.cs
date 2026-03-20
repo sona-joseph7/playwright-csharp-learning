@@ -31,5 +31,9 @@ namespace PlaywrightTests.Pages
         {
             return await _page.Locator("#name").InnerTextAsync();
         }
+        //test to validate email 
+        public async Task<string> GetEmailOutput(){
+            return await _page.Locator("#email").InnerTextAsync();
+        }
     }
 }
